@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Prabha Graphics - Catalog" />
+  <title>Prabha Graphics — Products</title>
+
+  <link rel="icon" href="logo.png" type="image/png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    :root{
+      --primary:#D10007; --primary-red:#D10007; --dark-red:#A00006;
+      --white:#ffffff; --gray-50:#f9fafb; --gray-100:#f3f4f6; --gray-200:#e5e7eb;
+      --gray-600:#4b5563; --gray-800:#1f2937; --gray-900:#111827;
+      --muted:#6b7280; --card:0 10px 30px rgba(2,6,23,0.06);
+      --max:1200px; --gap:16px; --radius:12px;
+      --nav-height:80px; --safe-bottom: env(safe-area-inset-bottom, 0px); --vh: 1vh;
+    }
+    html{scroll-behavior:smooth;height:auto}
+    body{
+      font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      background:var(--white); color:var(--gray-800); overflow-x:hidden; min-height:100%;
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      -webkit-tap-highlight-color:transparent; padding-bottom:var(--safe-bottom);
+    }
+    ::-webkit-scrollbar{width:10px}
+    ::-webkit-scrollbar-track{background:var(--gray-100)}
+    ::-webkit-scrollbar-thumb{background:var(--primary-red);border-radius:10px}
+    ::-webkit-scrollbar-thumb:hover{background:var(--dark-red)}
+    .skip-link{position:fixed;left:8px;top:8px;background:#000;color:#fff;padding:8px 12px;border-radius:8px;z-index:9999;transform:translateY(-120%);transition:transform .18s}
+    .skip-link:focus{transform:translateY(0)}
+    .container{max-width:1280px;margin:0 auto;padding:0 20px}
+
+    /* NAVBAR */
+    .navbar{position:fixed;top:0;left:0;right:0;z-index:1000;background-color:var(--white);transition:all 0.3s ease}
+    .navbar.scrolled{box-shadow:0 10px 25px rgba(0,0,0,0.08)}
+    .nav-container{max-width:1280px;margin:0 auto;padding:16px 20px;display:flex;justify-content:space-between;align-items:center}
+    .nav-logo{display:flex;align-items:center;gap:8px;cursor:pointer;transition:transform 0.3s ease}
+    .nav-logo:hover{transform:scale(1.05)}
+    .logo-img{width:44px;height:44px;border-radius:999px;object-fit:contain}
+    .logo-text{font-weight:700;font-size:20px;color:var(--gray-800)}
+    .nav-links{display:flex;gap:24px;list-style:none;align-items:center}
+    .nav-link{color:var(--gray-800);text-decoration:none;font-weight:500;position:relative;padding-bottom:3px}
+    .nav-link::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background-color:var(--primary-red);transition:width 0.3s}
+    .nav-link:hover::after{width:100%}
+    .cta-btn{background-color:var(--primary-red);color:var(--white);border:none;padding:10px 24px;border-radius:8px;font-weight:600;cursor:pointer;white-space:nowrap;transition:all .3s}
+    .cta-btn:hover{background-color:var(--dark-red);transform:scale(1.05)}
+    .hamburger{display:none;flex-direction:column;cursor:pointer;margin-left:8px}
+    .hamburger span{width:24px;height:3px;background-color:var(--gray-800);margin:4px 0;transition:all .3s;border-radius:2px}
+    .hamburger.active span:nth-child(1){transform:rotate(-45deg) translate(-6px,6px)}
+    .hamburger.active span:nth-child(2){opacity:0}
+    .hamburger.active span:nth-child(3){transform:rotate(45deg) translate(-6px,-6px)}
+
+    /* SECTION SYSTEM */
+    .section-header{max-width:720px;margin:0 auto 40px;text-align:center}
+    .section-header.left{margin-left:0;text-align:left}
+    .section-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--primary);background:rgba(209,0,7,.08);padding:6px 14px;border-radius:999px;margin-bottom:14px}
+    .section-eyebrow::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--primary)}
+    .section-title{font-size:clamp(22px,2.8vw,32px);font-weight:700;line-height:1.2;letter-spacing:-0.4px;color:var(--gray-900);margin-bottom:10px}
+    .section-sub{font-size:15px;line-height:1.6;color:var(--muted);margin:0 auto;max-width:560px}
+    .section-header.left .section-sub{margin:0}
+
+    /* HERO */
+    .hero{min-height:auto;background:linear-gradient(135deg,#fff7f7 0%,#ffffff 60%,#fef2f2 100%);display:flex;align-items:center;margin-top:var(--nav-height);padding:64px 0 56px;border-bottom:1px solid var(--gray-200);position:relative;overflow:hidden}
+    .hero::before{content:'';position:absolute;top:-120px;right:-120px;width:400px;height:400px;background:radial-gradient(circle,rgba(209,0,7,.08),transparent 70%);border-radius:50%;pointer-events:none}
+    .hero-grid{display:flex;gap:56px;align-items:center;justify-content:space-between;position:relative;z-index:1}
+    .hero-content{flex:1 1 540px;min-width:0}
+    .hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--primary);background:rgba(209,0,7,.08);padding:7px 16px;border-radius:999px;margin-bottom:20px}
+    .hero-eyebrow::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--primary);box-shadow:0 0 0 3px rgba(209,0,7,.18);animation:pulse-dot 1.8s infinite}
+    @keyframes pulse-dot{0%,100%{opacity:1}50%{opacity:.35}}
+    .hero h1{font-size:clamp(24px,3.4vw,40px);font-weight:700;line-height:1.18;letter-spacing:-0.5px;color:var(--gray-900);margin:0 0 16px 0;max-width:20ch}
+    .hero p{color:var(--gray-600);margin:0 0 26px 0;max-width:56ch;font-size:15px;line-height:1.65}
+    .hero-quick-links{display:flex;gap:10px;flex-wrap:wrap}
+    .hero-quick-links a{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;background:#fff;border:1px solid var(--gray-200);color:var(--gray-800);text-decoration:none;font-size:13px;font-weight:600;transition:all .2s ease;cursor:pointer}
+    .hero-quick-links a:hover{background:var(--primary);border-color:var(--primary);color:#fff;transform:translateY(-2px);box-shadow:0 8px 20px rgba(209,0,7,.22)}
+    .hero-quick-links a i{font-size:12px}
+    .hero-figure{width:340px;flex-shrink:0;border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(15,23,42,0.18);position:relative;aspect-ratio:4/3}
+    .hero-figure::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(15,23,42,.15));pointer-events:none}
+    .hero-figure img{width:100%;height:100%;display:block;object-fit:cover}
+
+    /* TRUST */
+    .trust-strip{background:#fff;border-bottom:1px solid var(--gray-200);padding:26px 0}
+    .trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+    .trust-item{display:flex;align-items:center;gap:14px;padding:0 12px;border-right:1px solid var(--gray-200)}
+    .trust-item:last-child{border-right:none}
+    .trust-icon{width:44px;height:44px;border-radius:12px;background:rgba(209,0,7,.08);color:var(--primary);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+    .trust-item strong{display:block;font-size:14px;font-weight:700;color:var(--gray-900);line-height:1.3}
+    .trust-item span{display:block;font-size:12px;color:var(--muted);line-height:1.4;margin-top:2px}
+
+    /* CATEGORIES */
+    .categories-section{padding:64px 0 48px;background:var(--gray-50)}
+    .categories-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .category-card{position:relative;border-radius:16px;overflow:hidden;cursor:pointer;background:#fff;border:1px solid var(--gray-200);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;aspect-ratio:16/10}
+    .category-card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(2,6,23,.12);border-color:transparent}
+    .category-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+    .category-card:hover img{transform:scale(1.06)}
+    .category-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,23,42,0) 35%,rgba(15,23,42,.82) 100%);display:flex;align-items:flex-end;padding:22px;color:#fff}
+    .category-overlay h3{margin:0 0 4px 0;font-size:18px;font-weight:700;line-height:1.25;color:#fff}
+    .category-overlay p{margin:0;font-size:13px;opacity:.92;line-height:1.4}
+    .category-overlay::after{content:'\f061';font-family:'Font Awesome 6 Free';font-weight:900;position:absolute;top:20px;right:20px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;font-size:12px;transition:transform .25s,background .25s;backdrop-filter:blur(8px)}
+    .category-card:hover .category-overlay::after{background:var(--primary);border-color:var(--primary);transform:translateX(4px)}
+
+    /* PRODUCTS */
+    .products-section{padding:64px 0;background:#fff;scroll-margin-top:90px}
+    .products-section:nth-of-type(even){background:var(--gray-50)}
+    .products-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+    .product-card{background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--gray-200);display:flex;flex-direction:column;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+    .product-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(2,6,23,.1);border-color:transparent}
+    .product-card img{width:100%;aspect-ratio:4/3;height:auto;object-fit:cover;display:block;background:var(--gray-100);transition:transform .4s ease;cursor:pointer}
+    .product-card:hover img{transform:scale(1.04)}
+    .product-body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+    .product-title{font-size:15px;font-weight:700;color:var(--gray-900);line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+    .product-vendor{color:var(--muted);font-size:12px;line-height:1.4;margin-top:3px}
+    .product-desc{color:var(--gray-600);font-size:13px;line-height:1.55;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;flex:1}
+    .product-footer{display:flex;align-items:center;gap:8px;margin-top:auto;flex-wrap:wrap;padding-top:6px;border-top:1px dashed var(--gray-200)}
+    .badge{background:rgba(209,0,7,.08);color:var(--primary);padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.3px;text-transform:uppercase}
+    .price{font-weight:800;color:var(--primary);font-size:16px;margin-left:auto;white-space:nowrap;line-height:1}
+    .old{color:#9ca3af;text-decoration:line-through;font-size:12px}
+    .product-footer .btn{padding:8px 14px;border-radius:8px;font-size:12px;font-weight:700;background:var(--primary);color:#fff;border:none;cursor:pointer;font-family:inherit;transition:background .2s,transform .2s}
+    .product-footer .btn:hover{background:var(--dark-red);transform:translateY(-1px)}
+    .empty{padding:32px;border-radius:14px;background:#fff;text-align:center;color:var(--muted);border:1px dashed var(--gray-200);font-size:14px;box-shadow:var(--card)}
+
+    /* FOOTER */
+    .footer{background-color:var(--gray-900);color:var(--white);padding:64px 0 32px;margin-top:28px}
+    .footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:40px;margin-bottom:40px}
+    .footer-logo{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+    .footer-logo-img{width:40px;height:40px;border-radius:999px;object-fit:contain}
+    .footer-col p{color:#d1d5db;line-height:1.6;margin-bottom:16px}
+    .footer-col h3{font-size:18px;font-weight:600;margin-bottom:16px}
+    .footer-col ul{list-style:none}
+    .footer-link{color:#d1d5db;text-decoration:none;transition:all 0.3s}
+    .footer-link:hover{color:var(--primary-red);transform:translateX(5px)}
+    .contact-info{display:flex;flex-direction:column;gap:12px}
+    .contact-info p{display:flex;align-items:flex-start;gap:8px;color:#d1d5db}
+    .contact-info i{color:var(--primary-red);margin-top:2px}
+    .social-links{display:flex;gap:16px;margin-top:16px}
+    .social-icon{width:40px;height:40px;background-color:rgba(255,255,255,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--primary-red);text-decoration:none;transition:all 0.3s}
+    .social-icon:hover{background-color:var(--primary-red);color:var(--white);transform:scale(1.2) rotate(10deg)}
+    .footer-divider{height:1px;background:linear-gradient(to right,transparent,rgba(209,0,7,0.3),transparent);margin-bottom:24px}
+    .footer-bottom{text-align:center;color:#9ca3af;padding-bottom:var(--safe-bottom)}
+
+    #scrollToTop{position:fixed;bottom:20px;right:20px;width:50px;height:50px;background-color:var(--primary-red);color:var(--white);border:none;border-radius:50%;cursor:pointer;display:none;z-index:999;font-size:20px;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(209,0,7,.35);transition:transform .2s,background .2s}
+    #scrollToTop:hover{transform:scale(1.08);background-color:var(--dark-red)}
+    #scrollToTop.show{display:flex}
+
+    @media (max-width:1024px){
+      .hero-grid{flex-direction:column;align-items:flex-start;gap:32px}
+      .hero-figure{width:100%;max-width:420px;align-self:center}
+      .hero h1{max-width:none}
+      .products-grid{grid-template-columns:repeat(3,1fr)}
+    }
+    @media (max-width:768px){
+      .nav-links{display:none}
+      .nav-links.active{display:flex;position:fixed;top:var(--nav-height);left:0;width:100%;flex-direction:column;background-color:var(--white);gap:0;padding:16px 0;max-height:calc((var(--vh) * 100) - var(--nav-height));overflow-y:auto;box-shadow:0 10px 30px rgba(0,0,0,0.12)}
+      .nav-links.active li{padding:12px 20px;border-bottom:1px solid var(--gray-100)}
+      .hamburger{display:flex}
+      .logo-text{font-size:18px}
+      .hero{padding:44px 0}
+      .hero h1{font-size:clamp(22px,5.5vw,30px)}
+      .hero p{font-size:14px}
+      .hero-quick-links a{padding:8px 13px;font-size:12px}
+      .trust-strip{padding:20px 0}
+      .trust-grid{grid-template-columns:repeat(2,1fr);gap:16px}
+      .trust-item{border-right:none;padding:0}
+      .categories-section{padding:48px 0 32px}
+      .categories-grid{grid-template-columns:1fr;gap:16px}
+      .category-card{aspect-ratio:16/9}
+      .products-section{padding:48px 0}
+      .products-grid{grid-template-columns:repeat(2,1fr);gap:14px}
+      .product-body{padding:12px 12px 14px;gap:8px}
+      .product-title{font-size:13px}
+      .product-desc{font-size:12px;-webkit-line-clamp:2}
+      .product-footer{padding-top:6px;gap:6px}
+      .product-footer .btn{padding:6px 10px;font-size:11px}
+      .price{font-size:14px}
+      .badge{font-size:10px;padding:3px 8px}
+      .old{font-size:11px}
+      .section-header{margin-bottom:32px}
+      .section-title{font-size:22px}
+    }
+    @media (max-width:480px){
+      .container{padding:0 16px}
+      .nav-container{padding:12px 16px}
+      .hero{padding:36px 0}
+      .hero h1{font-size:clamp(20px,6vw,26px)}
+      .hero p{font-size:13px}
+      .hero-quick-links{gap:8px}
+      .hero-quick-links a{padding:8px 12px;font-size:11px}
+      .products-grid{grid-template-columns:1fr;gap:14px}
+      .product-card img{aspect-ratio:16/10}
+      .product-body{padding:14px 14px 16px}
+      .product-title{font-size:14px}
+      #scrollToTop{width:42px;height:42px;font-size:16px}
+    }
+    :focus{outline:3px solid rgba(209,0,7,0.18);outline-offset:2px}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="nav-logo" onclick="location.href='index.html'" role="button" tabindex="0">
+        <img src="logo.png" alt="Prabha Graphics" class="logo-img">
+        <span class="logo-text">Prabha Graphics</span>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="about.html" class="nav-link">About Us</a></li>
+        <li><a href="products.html#corporate" class="nav-link">Corporate Gifts</a></li>
+        <li><a href="products.html#personalized" class="nav-link">Personalized Gifts</a></li>
+        <li><a href="contact-us.html" class="nav-link">Contact Us</a></li>
+      </ul>
+      <button class="cta-btn" onclick="location.href='get-a-quote.html'">Get a Quote</button>
+      <div class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PAGE CONTENT -->
+  <main id="main">
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="hero-eyebrow">Product Catalogue</span>
+          <h1 id="heroTitle">All Products — Find exactly what you need</h1>
+          <p>Browse our curated collection of corporate gifts and personalized treasures. Click any product for full details, minimum quantity and bulk pricing, then order directly on WhatsApp or via our quick order form.</p>
+          <div class="hero-quick-links">
+            <a href="#corporate"><i class="fa fa-briefcase"></i> Corporate</a>
+            <a href="#personalized"><i class="fa fa-gift"></i> Personalized</a>
+            <a href="#other"><i class="fa fa-ellipsis"></i> Other Products</a>
+          </div>
+        </div>
+        <figure class="hero-figure" aria-hidden="true">
+          <img loading="lazy" decoding="async" src="banner4.png" alt="Catalog hero"/>
+        </figure>
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="Key highlights">
+      <div class="container">
+        <div class="trust-grid">
+          <div class="trust-item">
+            <div class="trust-icon"><i class="fas fa-boxes-stacked"></i></div>
+            <div><strong>Bulk &amp; Retail</strong><span>From 10 to 10,000+ pieces</span></div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon"><i class="fas fa-bolt"></i></div>
+            <div><strong>Fast Delivery</strong><span>On-time dispatch, pan-India</span></div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon"><i class="fas fa-palette"></i></div>
+            <div><strong>Custom Branding</strong><span>Logos, colours, packaging</span></div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon"><i class="fas fa-shield-alt"></i></div>
+            <div><strong>Quality Guaranteed</strong><span>Checked before dispatch</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="categories-section" aria-label="Product categories">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Explore</span>
+          <h2 class="section-title">Browse by Category</h2>
+          <p class="section-sub">Jump directly to the category you're looking for.</p>
+        </div>
+        <div class="categories-grid" role="list">
+          <div class="category-card" role="listitem" onclick="scrollToSection('corporate')" tabindex="0" onkeypress="if(event.key==='Enter')scrollToSection('corporate')">
+            <img loading="lazy" decoding="async" src="corporate-img.png" alt="Corporate"/>
+            <div class="category-overlay"><div><h3>Corporate &amp; Promotional</h3><p>Keychains, Pens, Gift Sets</p></div></div>
+          </div>
+          <div class="category-card" role="listitem" onclick="scrollToSection('personalized')" tabindex="0" onkeypress="if(event.key==='Enter')scrollToSection('personalized')">
+            <img loading="lazy" decoding="async" src="personalized-img.png" alt="Personalized"/>
+            <div class="category-overlay"><div><h3>Personalized Gifts</h3><p>Mugs, Cushions, Photo Gifts</p></div></div>
+          </div>
+          <div class="category-card" role="listitem" onclick="scrollToSection('other')" tabindex="0" onkeypress="if(event.key==='Enter')scrollToSection('other')">
+            <img loading="lazy" decoding="async" src="others-img.png" alt="Other"/>
+            <div class="category-overlay"><div><h3>Other Products</h3><p>Stationery, Accessories, Misc</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="corporate" class="products-section">
+      <div class="container">
+        <div class="section-header left">
+          <span class="section-eyebrow">Category</span>
+          <h2 class="section-title">Corporate &amp; Promotional</h2>
+          <p class="section-sub">Branded gifts and merchandise for teams, clients, and events.</p>
+        </div>
+        <div id="corporateGrid" class="products-grid" aria-live="polite" aria-busy="false"></div>
+        <div id="corporateEmpty" class="empty" style="display:none">No products found in this category.</div>
+      </div>
+    </section>
+
+    <section id="personalized" class="products-section">
+      <div class="container">
+        <div class="section-header left">
+          <span class="section-eyebrow">Category</span>
+          <h2 class="section-title">Personalized Gifts</h2>
+          <p class="section-sub">Mugs, cushions, photo frames and custom gifts made just for them.</p>
+        </div>
+        <div id="personalizedGrid" class="products-grid" aria-live="polite" aria-busy="false"></div>
+        <div id="personalizedEmpty" class="empty" style="display:none">No products found in this category.</div>
+      </div>
+    </section>
+
+    <section id="other" class="products-section">
+      <div class="container">
+        <div class="section-header left">
+          <span class="section-eyebrow">Category</span>
+          <h2 class="section-title">Other Products</h2>
+          <p class="section-sub">Stationery, accessories, business cards and more.</p>
+        </div>
+        <div id="otherGrid" class="products-grid" aria-live="polite" aria-busy="false"></div>
+        <div id="otherEmpty" class="empty" style="display:none">No products found in this category.</div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer" id="contact">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <div class="footer-logo">
+              <img src="logo.png" alt="Prabha Graphics" class="footer-logo-img">
+              <span>Prabha Graphics</span>
+            </div>
+            <p>Your trusted partner in Lucknow for all corporate and personalized printing and gifting needs.</p>
+          </div>
+          <div class="footer-col">
+            <h3>Quick Links</h3>
+            <ul>
+              <li><a href="products.html#corporate" class="footer-link">Corporate Gifts</a></li>
+              <li><a href="products.html#personalized" class="footer-link">Personalized Gifts</a></li>
+              <li><a href="products.html#other" class="footer-link">Other Products</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>Company</h3>
+            <ul>
+              <li><a href="about.html" class="footer-link">About Us</a></li>
+              <li><a href="contact-us.html#contact" class="footer-link">Contact Us</a></li>
+              <li><a href="get-a-quote.html" class="footer-link">View Full Catalog</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>Contact Us</h3>
+            <div class="contact-info">
+              <p><i class="fas fa-phone"></i> 074579 94888</p>
+              <p><i class="fas fa-map-marker-alt"></i> Shop No. 4/74, Adarsh Market, Vinay Khand 4, Gomti Nagar Railway Sta Rd, near TC Eye Centre Road, Gomti Nagar, Lucknow, Uttar Pradesh 226010</p>
+              <p><i class="fas fa-globe"></i> www.prabhagraphics.in</p>
+            </div>
+            <div class="social-links">
+              <a href="https://www.instagram.com/prabhagraphics/" target="_blank" rel="noopener" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+              <a href="https://www.youtube.com/@prabhagraphics3043" class="social-icon" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-divider"></div>
+        <div class="footer-bottom"><p>&copy; 2025 Prabha Graphics. All rights reserved.</p></div>
+      </div>
+    </footer>
+  </main>
+
+  <button id="scrollToTop" aria-label="Scroll to top"><i class="fas fa-arrow-up"></i></button>
+
+  <!-- Firebase + App Logic -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.6.0/firebase-app.js";
+    import { getFirestore, collection, query, orderBy, onSnapshot } from "https://www.gstatic.com/firebasejs/10.6.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCADm7aarTkJ4Hohsb2xz1EkqrkLWjSQxg",
+      authDomain: "my-project-b3537.firebaseapp.com",
+      projectId: "my-project-b3537",
+      storageBucket: "my-project-b3537.firebasestorage.app",
+      messagingSenderId: "652581310060",
+      appId: "1:652581310060:web:c00691e1c625e1a78ad249",
+      measurementId: "G-CG17J3F6YW"
+    };
+
+    // ★ CHANGE 1 — Redirect old "#product-xxx" hash links to the new product page
+    if (location.hash && location.hash.indexOf('#product-') === 0) {
+      const oldId = decodeURIComponent(location.hash.slice('#product-'.length));
+      if (oldId) location.replace('product.html?id=' + encodeURIComponent(oldId));
+    }
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const corporateGrid = document.getElementById('corporateGrid');
+    const personalizedGrid = document.getElementById('personalizedGrid');
+    const otherGrid = document.getElementById('otherGrid');
+    const empties = {
+      corporate: document.getElementById('corporateEmpty'),
+      personalized: document.getElementById('personalizedEmpty'),
+      other: document.getElementById('otherEmpty')
+    };
+
+    function escapeHtml(s=''){ return String(s).replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+    function setVh() { document.documentElement.style.setProperty('--vh', (window.innerHeight * 0.01) + 'px'); }
+    function setNavHeightVar(){
+      const nav = document.getElementById('navbar');
+      if (nav) document.documentElement.style.setProperty('--nav-height', Math.ceil(nav.getBoundingClientRect().height) + 'px');
+    }
+    window.addEventListener('resize', ()=>{ setVh(); setNavHeightVar(); });
+    window.addEventListener('orientationchange', ()=>{ setVh(); setNavHeightVar(); });
+    window.addEventListener('load', ()=>{ setVh(); setNavHeightVar(); });
+    setVh(); setNavHeightVar();
+
+    const qProducts = query(collection(db, 'products'), orderBy('createdAt', 'desc'));
+    onSnapshot(qProducts, snapshot => {
+      corporateGrid.innerHTML = '';
+      personalizedGrid.innerHTML = '';
+      otherGrid.innerHTML = '';
+      const counts = { corporate: 0, personalized: 0, other: 0 };
+      snapshot.forEach(docSnap => {
+        const p = docSnap.data(); p.id = docSnap.id;
+        const card = createProductCard(p);
+        const cat = (p.category || '').toLowerCase();
+        if (cat.includes('corporate') || cat.includes('promot')) { corporateGrid.appendChild(card); counts.corporate++; }
+        else if (cat.includes('personal')) { personalizedGrid.appendChild(card); counts.personalized++; }
+        else { otherGrid.appendChild(card); counts.other++; }
+      });
+      Object.keys(empties).forEach(k => empties[k].style.display = (counts[k] === 0 ? 'block' : 'none'));
+    });
+
+    function createProductCard(p){
+      const card = document.createElement('div');
+      card.className = 'product-card';
+      const discount = p.oldPrice && p.price && p.oldPrice > p.price
+        ? Math.round(((p.oldPrice - p.price) / p.oldPrice) * 100) : 0;
+      const img = (p.images && p.images[0]) || p.image || p.imageUrl || '';
+      const fallbackImg = 'https://placehold.co/400x300/D10007/FFFFFF?text=Product+Image';
+      card.innerHTML = `
+        <img loading="lazy" decoding="async" src="${escapeHtml(img || fallbackImg)}" alt="${escapeHtml(p.name)}"/>
+        <div class="product-body">
+          <div>
+            <div class="product-title">${escapeHtml(p.name)}</div>
+            <div class="product-vendor">${escapeHtml(p.vendor||'')}</div>
+          </div>
+          <div class="product-desc">${escapeHtml((p.description||'').slice(0,90))}...</div>
+          <div class="product-footer">
+            ${discount ? `<span class="badge">-${discount}%</span>` : `<span class="badge">${escapeHtml(p.type||'ready-made')}</span>`}
+            ${p.oldPrice ? `<span class="old">₹${escapeHtml(String(p.oldPrice))}</span>` : ''}
+            <div class="price">₹${escapeHtml(String(p.price||0))}</div>
+            <button class="btn" type="button">View</button>
+          </div>
+        </div>
+      `;
+
+      // ★ CHANGE 2 — "View" button now navigates to the dedicated product page
+      card.querySelector('.btn').addEventListener('click', () => {
+        location.href = 'product.html?id=' + encodeURIComponent(p.id);
+      });
+
+      // ★ CHANGE 3 — Image click also navigates to the product page
+      const cardImgEl = card.querySelector('img');
+      cardImgEl.addEventListener('click', () => {
+        location.href = 'product.html?id=' + encodeURIComponent(p.id);
+      });
+
+      return card;
+    }
+
+    function scrollToSection(id){
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      el.style.boxShadow = '0 10px 30px rgba(209,0,7,0.12)';
+      setTimeout(()=> el.style.boxShadow = '', 1300);
+    }
+    window.scrollToSection = scrollToSection;
+
+    // Navbar
+    const navbarEl = document.getElementById('navbar');
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    const scrollToTopBtn = document.getElementById('scrollToTop');
+
+    window.addEventListener('scroll', () => {
+      navbarEl.classList.toggle('scrolled', window.scrollY > 50);
+      scrollToTopBtn.classList.toggle('show', window.scrollY > 300);
+    });
+    hamburger.addEventListener('click', () => {
+      const active = hamburger.classList.toggle('active');
+      navLinks.classList.toggle('active');
+      hamburger.setAttribute('aria-expanded', active ? 'true' : 'false');
+    });
+    document.querySelectorAll('.nav-link').forEach(l => l.addEventListener('click', () => {
+      hamburger.classList.remove('active');
+      navLinks.classList.remove('active');
+      hamburger.setAttribute('aria-expanded', 'false');
+    }));
+    scrollToTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        hamburger.classList.remove('active');
+        navLinks.classList.remove('active');
+        hamburger.setAttribute('aria-expanded', 'false');
+      }
+    });
+  </script>
+</body>
+</html>
