@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="description" content="Prabha Graphics - Corporate gifts, personalized gifts & printing in Lucknow" />
-    <title>Prabha Graphics — Custom Corporate & Personalized Gifts</title>
+    <title>Prabha Graphics — Custom Corporate &amp; Personalized Gifts</title>
 
     <!-- Favicon -->
     <link rel="icon" href="logo.png" type="image/png">
@@ -69,6 +69,9 @@
             min-height:100%; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
             -webkit-tap-highlight-color:transparent;
         }
+        /* Remove the 300ms tap delay / double-tap zoom on interactive elements only */
+        a, button, input, .hamburger { touch-action: manipulation; }
+
         ::-webkit-scrollbar{width:10px}
         ::-webkit-scrollbar-track{background:var(--gray-100)}
         ::-webkit-scrollbar-thumb{background:var(--primary-red);border-radius:10px}
@@ -110,7 +113,11 @@
             linear-gradient(100deg,rgba(6,8,15,.90) 0%,rgba(6,8,15,.76) 36%,rgba(6,8,15,.46) 64%,rgba(6,8,15,.22) 100%),
             linear-gradient(to top,rgba(6,8,15,.60) 0%,rgba(6,8,15,0) 52%)}
         .hero-grid{position:relative;z-index:5;display:flex;gap:32px;align-items:center;justify-content:center;text-align:center;flex-wrap:wrap;width:100%;pointer-events:none}
-        .hero .left{max-width:880px;margin:0 auto;pointer-events:auto;display:flex;flex-direction:column;align-items:center}
+        /* Content layer must NOT swallow taps meant for the slider controls beneath it.
+           Only the real controls (links/buttons) opt back into hit-testing. */
+        .hero .left{max-width:880px;margin:0 auto;pointer-events:none;display:flex;flex-direction:column;align-items:center}
+        .hero .left a,
+        .hero .left button{pointer-events:auto}
         .hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:8px 18px;border-radius:999px;margin-bottom:24px;backdrop-filter:blur(8px)}
         .hero-eyebrow::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--primary);box-shadow:0 0 0 3px rgba(209,0,7,.35);animation:pulse-dot 1.8s infinite}
         .hero-title{font-size:clamp(26px,3.6vw,46px);font-weight:700;line-height:1.16;color:#fff;max-width:32ch;margin:0 auto 20px;text-align:center;letter-spacing:-0.5px;text-shadow:0 2px 22px rgba(0,0,0,.55);text-wrap:balance}
@@ -143,7 +150,8 @@
         .slide-btn.next{right:30px}
         #homeSlider .dots{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);display:flex;gap:10px;z-index:6;padding:6px 10px;border-radius:999px}
         #homeSlider .dot{position:relative;width:10px;height:10px;padding:0;border-radius:50%;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.38);cursor:pointer;transition:background .25s,transform .25s,box-shadow .25s}
-        #homeSlider .dot::after{content:'';position:absolute;inset:-9px;border-radius:50%}
+        /* Enlarged hit area, but small enough not to overlap the neighbouring dot (10px gap desktop / 9px mobile) */
+        #homeSlider .dot::after{content:'';position:absolute;inset:-4px;border-radius:50%}
         #homeSlider .dot:hover{background:#fff}
         #homeSlider .dot.active{background:var(--primary-red);border-color:rgba(255,255,255,.92);box-shadow:0 0 0 3px rgba(209,0,7,.30);transform:scale(1.15)}
 
@@ -227,9 +235,10 @@
         .home-cta .btn-primary{background:var(--primary);color:#fff;padding:14px 30px;font-size:15px}
         .home-cta .btn-primary:hover{background:#fff;color:var(--primary)}
 
-        /* ==================== CHAT WIDGET (unchanged) ==================== */
-        .chat-widget{position:fixed;bottom:24px;right:24px;z-index:9999;display:flex;flex-direction:column;align-items:flex-end;font-family:'Poppins',sans-serif}
-        .chat-toggle{width:60px;height:60px;border-radius:50%;background:var(--primary-red);color:#fff;border:none;font-size:28px;cursor:pointer;box-shadow:0 6px 24px rgba(209,0,7,.35);transition:all .3s ease;display:flex;align-items:center;justify-content:center;position:relative;flex-shrink:0}
+        /* ==================== CHAT WIDGET ==================== */
+        /* The fixed wrapper must never intercept taps while the chat is closed */
+        .chat-widget{position:fixed;bottom:24px;right:24px;z-index:9999;display:flex;flex-direction:column;align-items:flex-end;font-family:'Poppins',sans-serif;pointer-events:none}
+        .chat-toggle{pointer-events:auto;width:60px;height:60px;border-radius:50%;background:var(--primary-red);color:#fff;border:none;font-size:28px;cursor:pointer;box-shadow:0 6px 24px rgba(209,0,7,.35);transition:all .3s ease;display:flex;align-items:center;justify-content:center;position:relative;flex-shrink:0}
         .chat-toggle:hover{transform:scale(1.08);box-shadow:0 8px 32px rgba(209,0,7,.45)}
         .chat-toggle .chat-badge{position:absolute;top:-4px;right:-4px;background:#22c55e;color:#fff;font-size:11px;font-weight:700;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid #fff;animation:pulse-badge 2s infinite}
         @keyframes pulse-badge{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
@@ -237,8 +246,8 @@
         .chat-toggle.open .chat-badge{display:none}
         .chat-toggle.open .chat-close-icon{display:inline}
         .chat-toggle.open .chat-icon{display:none}
-        .chat-window{width:360px;max-width:calc(100vw - 32px);max-height:520px;height:480px;background:#fff;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.18);display:flex;flex-direction:column;overflow:hidden;margin-bottom:14px;transform:scale(0);transform-origin:bottom right;opacity:0;transition:transform .25s cubic-bezier(.34,1.56,.64,1),opacity .2s ease;border:1px solid rgba(209,0,7,.08)}
-        .chat-window.open{transform:scale(1);opacity:1}
+        .chat-window{width:360px;max-width:calc(100vw - 32px);max-height:520px;height:480px;background:#fff;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.18);display:flex;flex-direction:column;overflow:hidden;margin-bottom:14px;transform:scale(0);transform-origin:bottom right;opacity:0;visibility:hidden;pointer-events:none;transition:transform .25s cubic-bezier(.34,1.56,.64,1),opacity .2s ease,visibility 0s linear .25s;border:1px solid rgba(209,0,7,.08)}
+        .chat-window.open{transform:scale(1);opacity:1;visibility:visible;pointer-events:auto;transition:transform .25s cubic-bezier(.34,1.56,.64,1),opacity .2s ease,visibility 0s}
         .chat-header{background:var(--primary-red);color:#fff;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
         .chat-header h3{font-size:16px;font-weight:600;display:flex;align-items:center;gap:10px;margin:0}
         .chat-header h3 i{font-size:18px}
@@ -407,7 +416,8 @@
                         <div class="slide" role="listitem"><img src="https://i.ibb.co/G45kgFdb/banner2.jpg" alt="Prabha Graphics hero image 2" decoding="async"></div>
                         <div class="slide" role="listitem"><img src="https://i.ibb.co/zTSR2LkG/a1.png" alt="Prabha Graphics hero image 3" decoding="async"></div>
                         <div class="slide" role="listitem"><img src="https://i.ibb.co/BVPTXh1P/download-1.jpg" alt="Prabha Graphics hero image 4" decoding="async"></div>
-                        <div class="slide" role="listitem"><img src="https://i.ibb.co/cXp4KnbD/others-img.jpg alt="Prabha Graphics hero image 5" decoding="async"></div>
+                        <!-- FIX: missing closing quote on src attribute broke this slide's image -->
+                        <div class="slide" role="listitem"><img src="https://i.ibb.co/cXp4KnbD/others-img.jpg" alt="Prabha Graphics hero image 5" decoding="async"></div>
                         <div class="slide" role="listitem"><img src="https://i.ibb.co/pv7bJPSf/banner-3.png" alt="Prabha Graphics hero image 6" decoding="async"></div>
                         <div class="slide" role="listitem"><img src="https://i.ibb.co/zTSR2LkG/a1.png" alt="Prabha Graphics hero image 7" decoding="async"></div>
                     </div>
@@ -764,58 +774,153 @@
         });
     </script>
 
-    <!-- ══════════ HERO SLIDER ══════════ -->
+    <!-- ══════════ HERO SLIDER (touch-safe autoplay) ══════════ -->
     <script>
-        (function() {
+        (function () {
             'use strict';
-            const heroSection = document.querySelector('.hero');
-            const slider = document.getElementById('homeSlider');
-            if (!slider || !heroSection) return;
-            const slides = Array.from(slider.querySelectorAll('.slide'));
-            const prevBtn = document.getElementById('slidePrev');
-            const nextBtn = document.getElementById('slideNext');
-            const dots = Array.from(document.querySelectorAll('#sliderDots .dot'));
-            if (!slides.length) return;
-            const INTERVAL = 5000, FADE_MS = 1150;
-            let index = 0, timer = null, paused = false;
 
-            function updateDots(){
-                dots.forEach((d,i)=>{
-                    const on = i === index;
+            var heroSection = document.querySelector('.hero');
+            var slider = document.getElementById('homeSlider');
+            if (!slider || !heroSection) return;
+
+            var slides = Array.prototype.slice.call(slider.querySelectorAll('.slide'));
+            var prevBtn = document.getElementById('slidePrev');
+            var nextBtn = document.getElementById('slideNext');
+            var dots = Array.prototype.slice.call(document.querySelectorAll('#sliderDots .dot'));
+            if (!slides.length) return;
+
+            var INTERVAL = 5000;
+            var FADE_MS = 1150;
+            var RESUME_AFTER = 5000;   // ms of touch-idle before autoplay resumes
+
+            var index = 0;
+            var timer = null;
+            var resumeTimer = null;
+            var paused = false;
+
+            // Only pause for real mouse hover / keyboard focus — never for touch.
+            var mqFineHover = window.matchMedia ? window.matchMedia('(hover: hover) and (pointer: fine)') : null;
+            function canHover() { return !mqFineHover || mqFineHover.matches; }
+
+            function updateDots() {
+                dots.forEach(function (d, i) {
+                    var on = i === index;
                     d.classList.toggle('active', on);
-                    if (on) d.setAttribute('aria-current','true'); else d.removeAttribute('aria-current');
+                    if (on) d.setAttribute('aria-current', 'true');
+                    else d.removeAttribute('aria-current');
                 });
             }
-            function goTo(i){
-                const target = (i + slides.length) % slides.length;
+
+            function goTo(i) {
+                var target = (i + slides.length) % slides.length;
                 if (target === index) return;
-                const outgoing = slides[index], incoming = slides[target];
+                var outgoing = slides[index];
+                var incoming = slides[target];
                 outgoing.classList.remove('is-active');
                 outgoing.classList.add('is-leaving');
                 incoming.classList.add('is-active');
-                window.setTimeout(()=>{ outgoing.classList.remove('is-leaving'); }, FADE_MS + 60);
-                index = target; updateDots();
+                window.setTimeout(function () { outgoing.classList.remove('is-leaving'); }, FADE_MS + 60);
+                index = target;
+                updateDots();
             }
-            function next(){ goTo(index+1); } function prev(){ goTo(index-1); }
-            function stopAuto(){ if (timer){ clearInterval(timer); timer=null; } }
-            function startAuto(){ stopAuto(); if (paused) return; timer = setInterval(next, INTERVAL); }
-            function restartAuto(){ stopAuto(); startAuto(); }
+            function next() { goTo(index + 1); }
+            function prev() { goTo(index - 1); }
 
-            if (prevBtn) prevBtn.addEventListener('click', ()=>{ prev(); restartAuto(); });
-            if (nextBtn) nextBtn.addEventListener('click', ()=>{ next(); restartAuto(); });
-            dots.forEach(dot=>dot.addEventListener('click', ()=>{ goTo(Number(dot.dataset.index)); restartAuto(); }));
-            heroSection.addEventListener('mouseenter', ()=>{ paused=true; stopAuto(); });
-            heroSection.addEventListener('mouseleave', ()=>{ paused=false; startAuto(); });
-            heroSection.addEventListener('focusin', ()=>{ paused=true; stopAuto(); });
-            heroSection.addEventListener('focusout', ()=>{ paused=false; startAuto(); });
-            slider.addEventListener('keydown', (e)=>{
-                if (e.key === 'ArrowLeft'){ e.preventDefault(); prev(); restartAuto(); }
-                if (e.key === 'ArrowRight'){ e.preventDefault(); next(); restartAuto(); }
+            function stopAuto() {
+                if (timer !== null) { clearInterval(timer); timer = null; }
+            }
+            function startAuto() {
+                stopAuto();
+                if (paused || document.hidden) return;
+                timer = setInterval(next, INTERVAL);
+            }
+            function restartAuto() {
+                stopAuto();
+                startAuto();
+            }
+
+            function pause() { paused = true; stopAuto(); }
+            function resume() {
+                paused = false;
+                if (resumeTimer !== null) { clearTimeout(resumeTimer); resumeTimer = null; }
+                startAuto();
+            }
+            // Touch/pen: never let the slider stay paused. Resume after a short idle.
+            function resumeSoon() {
+                paused = false;
+                if (resumeTimer !== null) clearTimeout(resumeTimer);
+                resumeTimer = setTimeout(function () {
+                    resumeTimer = null;
+                    startAuto();
+                }, RESUME_AFTER);
+            }
+
+            /* ---- Controls ---- */
+            if (prevBtn) prevBtn.addEventListener('click', function () { prev(); restartAuto(); });
+            if (nextBtn) nextBtn.addEventListener('click', function () { next(); restartAuto(); });
+            dots.forEach(function (dot) {
+                dot.addEventListener('click', function () {
+                    goTo(Number(dot.dataset.index));
+                    restartAuto();
+                });
             });
-            document.addEventListener('visibilitychange', ()=>{ if (document.hidden) stopAuto(); else startAuto(); });
-            slides.forEach(slide=>{ const img = slide.querySelector('img'); if (img && typeof img.decode === 'function') img.decode().catch(()=>{}); });
-            slides.forEach((s,i)=>s.classList.toggle('is-active', i === index));
-            updateDots(); slider.tabIndex = 0; startAuto();
+
+            /* ---- Hover pause: mouse only (pointerType filter) ---- */
+            if (window.PointerEvent) {
+                heroSection.addEventListener('pointerenter', function (e) {
+                    if (e.pointerType === 'mouse' && canHover()) pause();
+                });
+                heroSection.addEventListener('pointerleave', function (e) {
+                    if (e.pointerType === 'mouse' && canHover()) resume();
+                });
+                heroSection.addEventListener('pointerdown', function (e) {
+                    if (e.pointerType === 'mouse') return; // desktop handled by hover
+                    resumeSoon();                          // touch / pen keeps autoplay alive
+                });
+            } else {
+                // Fallback for browsers without Pointer Events
+                heroSection.addEventListener('mouseenter', function () { if (canHover()) pause(); });
+                heroSection.addEventListener('mouseleave', function () { if (canHover()) resume(); });
+                heroSection.addEventListener('touchstart', function () { resumeSoon(); }, { passive: true });
+            }
+
+            /* ---- Keyboard focus pause (never on tap) ---- */
+            heroSection.addEventListener('focusin', function (e) {
+                var isKeyboardFocus = false;
+                try {
+                    isKeyboardFocus = !!(e.target && e.target.matches && e.target.matches(':focus-visible'));
+                } catch (err) {
+                    isKeyboardFocus = false;
+                }
+                if (isKeyboardFocus) pause();
+            });
+            heroSection.addEventListener('focusout', function () {
+                // Keep the hover pause on desktop, but never leave touch devices paused.
+                if (canHover() && heroSection.matches(':hover')) return;
+                resume();
+            });
+
+            /* ---- Keyboard arrows ---- */
+            slider.addEventListener('keydown', function (e) {
+                if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); restartAuto(); }
+                if (e.key === 'ArrowRight') { e.preventDefault(); next(); restartAuto(); }
+            });
+
+            /* ---- Tab visibility ---- */
+            document.addEventListener('visibilitychange', function () {
+                if (document.hidden) stopAuto();
+                else startAuto();
+            });
+
+            /* ---- Init ---- */
+            slides.forEach(function (slide) {
+                var img = slide.querySelector('img');
+                if (img && typeof img.decode === 'function') img.decode().catch(function () {});
+            });
+            slides.forEach(function (s, i) { s.classList.toggle('is-active', i === index); });
+            updateDots();
+            slider.tabIndex = 0;
+            startAuto();
         })();
     </script>
 
@@ -883,9 +988,16 @@
             const typingEl = document.getElementById('typingIndicator');
             const toastEl = document.getElementById('toast');
 
+            const mqFineHover = window.matchMedia ? window.matchMedia('(hover: hover) and (pointer: fine)') : null;
+            const isTouchDevice = () => !mqFineHover || !mqFineHover.matches;
+
             let isOpen = false, isSubmitting = false, hasSubmitted = false, autoOpenTimer = null, toastTimer = null;
             const STORAGE_KEY = 'prabha_chat_submitted';
             const CLOSED_KEY = 'prabha_chat_closed';
+
+            function escapeHtml(s = '') {
+                return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+            }
 
             function showToast(message, type = 'info', duration = 4000) {
                 if (toastTimer) clearTimeout(toastTimer);
@@ -921,7 +1033,8 @@
                 windowEl.classList.add('open');
                 toggleBtn.classList.add('open');
                 toggleBtn.setAttribute('aria-expanded', 'true');
-                if (!hasSubmitted) setTimeout(() => inputEl.focus(), 300);
+                // Never force the on-screen keyboard open on touch devices
+                if (!hasSubmitted && !isTouchDevice()) setTimeout(() => inputEl.focus(), 300);
                 scrollMessagesDown();
             }
             function closeChat() {
@@ -985,7 +1098,7 @@
                 const val = inputEl.value.trim();
                 if (!val) { showToast('Please enter your mobile number.', 'info'); inputEl.focus(); return; }
                 if (hasSubmitted) { showToast('You\'ve already submitted your number!', 'info'); return; }
-                addMessage(val, 'user');
+                addMessage(escapeHtml(val), 'user');
                 inputEl.value = '';
                 submitNumber(val);
             }
@@ -1045,60 +1158,53 @@
             measurementId: "G-CG17J3F6YW"
         };
 
-        try {
-            const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
-            const db = getFirestore(app);
-            const btn = document.getElementById('catalogueBtn');
+        const btn = document.getElementById('catalogueBtn');
+        let catalogueUrl = '';
 
-            if (btn) {
-                let catalogueUrl = '';
+        const isValidHttpsUrl = (url) => {
+            if (!url || typeof url !== 'string') return false;
+            try {
+                const u = new URL(url);
+                return u.protocol === 'https:' && u.hostname.length > 0;
+            } catch { return false; }
+        };
 
-                const isValidHttpsUrl = (url) => {
-                    if (!url || typeof url !== 'string') return false;
-                    try {
-                        const u = new URL(url);
-                        return u.protocol === 'https:' && u.hostname.length > 0;
-                    } catch { return false; }
-                };
+        if (btn) {
+            // Attach the handler FIRST so the button always responds,
+            // even if Firebase fails to initialise (offline, blocked, etc.).
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                if (!catalogueUrl) {
+                    alert('Our catalogue is being updated. Please call 7457994888 and we will share it with you.');
+                    return;
+                }
+                const a = document.createElement('a');
+                a.href = catalogueUrl;
+                a.target = '_blank';
+                a.rel = 'noopener noreferrer';
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+            });
+            btn.title = 'Catalogue coming soon — call 7457994888 for details';
 
-                btn.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    if (!catalogueUrl) {
-                        alert('Our catalogue is being updated. Please call 7457994888 and we will share it with you.');
-                        return;
-                    }
-                    const a = document.createElement('a');
-                    a.href = catalogueUrl;
-                    a.target = '_blank';
-                    a.rel = 'noopener noreferrer';
-                    document.body.appendChild(a);
-                    a.click();
-                    a.remove();
-                });
-
-                (async () => {
-                    try {
-                        const snap = await getDoc(doc(db, 'siteSettings', 'catalogue'));
-                        if (snap.exists()) {
-                            const data = snap.data() || {};
-                            const url = (data.pdfUrl || '').trim();
-                            if (isValidHttpsUrl(url)) {
-                                catalogueUrl = url;
-                                btn.title = 'Open the latest Prabha Graphics catalogue (PDF)';
-                            } else {
-                                btn.title = 'Catalogue coming soon — call 7457994888 for details';
-                            }
-                        } else {
-                            btn.title = 'Catalogue coming soon — call 7457994888 for details';
+            (async () => {
+                try {
+                    const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+                    const db = getFirestore(app);
+                    const snap = await getDoc(doc(db, 'siteSettings', 'catalogue'));
+                    if (snap.exists()) {
+                        const data = snap.data() || {};
+                        const url = (data.pdfUrl || '').trim();
+                        if (isValidHttpsUrl(url)) {
+                            catalogueUrl = url;
+                            btn.title = 'Open the latest Prabha Graphics catalogue (PDF)';
                         }
-                    } catch (err) {
-                        console.warn('[catalogue] could not load:', err);
-                        btn.title = 'Catalogue coming soon — call 7457994888 for details';
                     }
-                })();
-            }
-        } catch (err) {
-            console.error('[catalogue] Firebase init failed:', err);
+                } catch (err) {
+                    console.warn('[catalogue] could not load:', err);
+                }
+            })();
         }
     </script>
 
